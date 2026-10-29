@@ -80,6 +80,12 @@ python bayesian_hyperparameter_optimization.py --n-trials 20 --seeds 42,43,44
 
 Each trial runs the launcher once per seed and minimizes the mean of `--metric` (default `val_rmse`, read from `metrics.json`). Useful options: `--run-script`, `--output-root`, `--storage` (e.g. `sqlite:///Output/optimization.db` to resume a study), `--num-epochs`, `--finetune-epochs`, `--no-finetune`. Results are saved to `best_trial.json` and `trials.csv` in the output root.
 
+For a long-running search, it is recommended to run the process in the background with `nohup`, so it can continue after closing the terminal:
+
+```bash
+nohup python Train_script/bayesian_hyperparameter_optimization.py --n-trials 150 --n-jobs 5 --seeds 42,123,232,789 --run-script Train_script/run_train.sh --output-root ./Output/bayesian_optimization --num-epochs 300 > log_byesian.txt &
+```
+
 ## Interpretability
 
 ```bash

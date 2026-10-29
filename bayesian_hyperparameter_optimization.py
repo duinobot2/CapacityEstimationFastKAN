@@ -31,7 +31,7 @@ def parse_args() -> argparse.Namespace:
 						help='metric to minimize in metrics.json (default: val_rmse)')
 	parser.add_argument('--seeds', default='42,43,44',
 						help='comma-separated network seeds; the number of runs equals the number of seeds')
-	parser.add_argument('--run-script', default='run_train_capacity_tot_sep_std_noln1_del.sh',
+	parser.add_argument('--run-script', default='run_train.sh',
 						help='Bash script to launch, relative to this directory')
 	parser.add_argument('--output-root', default='Output/bayesian_optimization',
 						help='directory for trials and results (default: Output/bayesian_optimization)')
