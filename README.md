@@ -1,1 +1,1 @@
-# SOHestimationFastKAN
+# CapacityestimationFastKAN
