@@ -14,7 +14,7 @@ $$
 \mathrm{SoH} = \frac{C_{\mathrm{discharge, current}}}{C_{\mathrm{nominal}}} \times 100\%
 $$
 
-## Dataset and state of health (SoH)
+## Dataset
 
 The battery aging data used in this project comes from the Karlsruhe Institute of Technology (KIT) **Comprehensive battery aging dataset: capacity and impedance fade measurements of a lithium-ion NMC/C-SiO cell**. The dataset includes electrochemical impedance spectroscopy (EIS), capacity and impedance measurements collected during battery aging. See the [KIT dataset record](https://doi.org/10.35097/1947) and its open-access description in *Scientific Data*, [doi:10.1038/s41597-024-03831-x](https://doi.org/10.1038/s41597-024-03831-x).
 
