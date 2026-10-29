@@ -2,7 +2,21 @@
 
 Battery discharge-capacity estimation from electrochemical impedance spectroscopy (EIS) spectra using a [FastKAN](https://github.com/ZiyaoLi/fast-kan) network.
 
-Each sample is a single EIS spectrum. The model predicts the total discharge capacity [Ah] of the check-up the spectrum belongs to.
+## Model Input and Target Variable
+
+The scripts in this repository train the models using two sets of input features:
+1. **EIS features**: the real part, the imaginary part, and the frequency of each point in the Electrochemical Impedance Spectroscopy (EIS) spectrum.
+2. **Global features**: the temperature, the State of Charge (SoC), and the "cycle" flag (indicating whether the EIS was acquired during the stepwise charging or discharging phase).
+
+The training scripts estimate the **discharge remaining capacity** of the cell (in Ah). This choice is motivated by the fact that the discharge capacity is the standard reference for computing the State of Health (SoH), which the scripts derive as the ratio between the current discharge capacity and the nominal capacity:
+
+$$
+\mathrm{SoH} = \frac{C_{\mathrm{discharge, current}}}{C_{\mathrm{nominal}}} \times 100\%
+$$
+
+## Dataset and state of health (SoH)
+
+The battery aging data used in this project comes from the Karlsruhe Institute of Technology (KIT) **Comprehensive battery aging dataset: capacity and impedance fade measurements of a lithium-ion NMC/C-SiO cell**. The dataset includes electrochemical impedance spectroscopy (EIS), capacity and impedance measurements collected during battery aging. See the [KIT dataset record](https://doi.org/10.35097/1947) and its open-access description in *Scientific Data*, [doi:10.1038/s41597-024-03831-x](https://doi.org/10.1038/s41597-024-03831-x).
 
 ## Repository layout
 
