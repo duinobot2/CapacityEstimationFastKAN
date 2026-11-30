@@ -1,6 +1,7 @@
 # KIT Dataset Structure
 
-The three files [`train_dataset20.json`](train_dataset20.json), [`valid_dataset20.json`](valid_dataset20.json), and [`test_dataset20.json`](test_dataset20.json) share the structure described below and illustrated in the diagram.
+The three files [`train_dataset20.json`](train_dataset20.json), [`valid_dataset20.json`](valid_dataset20.json), and [`test_dataset20.json`](test_dataset20.json) are the available dataset splits for training, validation, and testing neural networks. They share the structure described below and illustrated in the diagram.
+
 
 ![KIT dataset JSON structure diagram](json_scheme_diagram.png)
 
