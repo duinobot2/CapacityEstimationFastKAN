@@ -18,6 +18,8 @@ $$
 
 The battery aging data used in this project comes from the Karlsruhe Institute of Technology (KIT) **Comprehensive battery aging dataset: capacity and impedance fade measurements of a lithium-ion NMC/C-SiO cell**. The dataset includes electrochemical impedance spectroscopy (EIS), capacity and impedance measurements collected during battery aging. See the [KIT dataset record](https://doi.org/10.35097/1947) and its open-access description in *Scientific Data*, [doi:10.1038/s41597-024-03831-x](https://doi.org/10.1038/s41597-024-03831-x).
 
+Details about the train, validation, and test splits, JSON structure, and field definitions are provided in [dataset/README.md](dataset/README.md).
+
 ## Repository layout
 
 | File | Purpose |
@@ -38,21 +40,13 @@ pip install torch numpy scikit-learn matplotlib fastkan
 pip install optuna
 ```
 
-## Dataset format
-
-Each JSON file is a list of parameter sets (`par_id`), containing batteries (`bat_id`), each with a list of check-ups (`check_id`) holding:
-
-- `data_cap`: capacity measurements. The target is `capacity_total` of the entry with `ch_dch_id == 5` (discharge). Check-ups without it are skipped.
-- `data_eis`: EIS spectra grouped by cycle, then by nominal SOC, then by measurement. Each measurement has the average temperature `t_avg_degC` and a list of points (`freq_Hz`, `z_amp_mOhm`, `z_ph_deg`, `z_re_comp_mOhm`, `z_im_comp_mOhm`).
-
-Spectra with more than 10 missing points are discarded. Missing values are excluded from the standardization statistics and set to zero after scaling.
-
 ## Model input
 
 For every spectrum the input vector is the flattened sequence `[frequency, Re(Z), Im(Z)]` for each frequency point (zero-padded to the longest spectrum), followed by three global features: temperature, SOC and the charge-cycle index.
 
 - Re/Im are computed from amplitude and phase by default, or taken from the compensated columns with `--use-compensated-re-im`.
 - All inputs and the target are standardized with scalers fitted on the training split only.
+- Spectra with more than 10 missing points are discarded. Missing values are excluded from the standardization statistics and set to zero after scaling.
 - Input features can be removed with `--del-feature-indices` (0-based indices on the flattened vector, the three global features being the last ones).
 
 ## Training
