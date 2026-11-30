@@ -28,6 +28,7 @@ Details about the train, validation, and test splits, JSON structure, and field 
 | `run_train_capacity_tot_sep_std_noln1_del.sh` | Launcher with the hyperparameters of the reported configuration. |
 | `bayesian_hyperparameter_optimization.py` | Optuna (TPE) hyperparameter search that runs the launcher. |
 | `interpretability_script.py` | Feature-importance ranking of a trained model. |
+| `baselines_scripts/` | Training, validation, and Bayesian optimization scripts for the baseline models compared with FastKAN. |
 | `dataset/` | `train_dataset20.json`, `valid_dataset20.json`, `test_dataset20.json`. |
 
 ## Requirements
